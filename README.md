@@ -5,13 +5,15 @@
 We answer Della Corte's Question 1 (MathOverflow 376929, revision 7) and Sommacal's main question (MathOverflow 515669, revision 1) affirmatively for positive integers. Finitely many threes would force residue avoidance and sublinear multiplicities, so every positive integer occurs in Quet's divisibility-count sequence (OEIS A124056). For any nonempty finite list of positive initial terms, the recurrence contains every sufficiently large integer. Every positive integer occurs when the initial list consists of one positive integer. We also prove the exact shift for Sommacal's zero-start variant.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25417955](https://doi.org/10.5281/zenodo.25417955)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25417954](https://doi.org/10.5281/zenodo.25417954)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [oeis-a124056-positive-integer-occurrence](https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a124056-positive-integer-occurrence?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a124056-positive-integer-occurrence?version=3
+Haobo Ma, Wenlin Zhang (2026). Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence. Mathesis, version 3. https://doi.org/10.5281/zenodo.25417955
 
 ## Statement progress
 
