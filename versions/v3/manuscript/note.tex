@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence},pdfauthor={Haobo Ma and Wenlin Zhang},pdfsubject={Divisibility-count sequence, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Della Corte's Question~1 (MathOverflow~376929, revision~7) and
+Sommacal's main question (MathOverflow~515669, revision~1) affirmatively
+for positive integers. Finitely many threes would force residue avoidance and sublinear
+multiplicities, so every positive integer occurs in Quet's divisibility-count
+sequence (OEIS~A124056). For any nonempty finite list of positive initial
+terms, the recurrence contains every sufficiently large integer. Every
+positive integer occurs when the initial list consists of one positive
+integer. We also prove the exact shift for Sommacal's zero-start variant.
+\end{abstract}
+
+\section{The occurrence theorem}
+Quet's sequence \cite{quet} starts $1,1,2,3,3,4,4,5,3,5,\ldots$. Della
+Corte \cite[Question~1]{della} asks whether it contains every natural
+number. We take this to mean every positive integer. Della Corte
+\cite[comment of 20 November 2020]{della} observed that occurrence of every
+prime implies infinitely many threes, which in turn give every positive
+integer. Sommacal \cite[Alternative formulation]{sommacal} gives two
+further equivalent conditions. We prove that the threes cannot stop.
+A later proof by \texttt{jacksundaynature} \cite{jsn} uses a
+short-interval density estimate for integers with few prime factors. The
+weighted prime-factorization argument here also treats arbitrary positive
+initial lists.
+
+\begin{theorem}\label{thm:main}
+Let $a_1=1$ and, for $n\ge1$, let
+\begin{equation}\label{eq:recurrence}
+ a_{n+1}=\#\{i:1\le i\le n,\ a_i\mid a_n\}.
+\end{equation}
+Then every positive integer occurs at a positive index. In fact, $3$
+occurs infinitely often.
+\end{theorem}
+
+For $t\ge0$, write $c_t(d)=\#\{i:1\le i\le t,\ a_i=d\}$ and
+$D_t(v)=\sum_{d\mid v}c_t(d)$ for $v\ge1$; put
+$M_N=\max_{1\le i\le N}a_i$ for $N\ge1$. Formula~\eqref{eq:recurrence}
+is $a_{i+1}=D_i(a_i)$. If $i<j$ and $a_i=a_j=v$, then
+$a_{j+1}>a_{i+1}$: the count includes $j$ as a new index.
+Thus all consecutive pairs $(a_i,a_{i+1})$ are distinct. In particular,
+$N-1\le M_N^2$, so $M_N$ is unbounded. The only ones are $a_1=a_2=1$:
+both divide every positive term, and for $n\ge3$ the two ones and the
+index $n$ are distinct contributors. Hence $a_3=2$ is the only two.
+The $j$th occurrence of a prime is followed by $j+2$, since the prime's only
+divisors are itself and $1$. Infinitely many threes therefore give every
+integer $\ge3$ as a successor, in addition to $1$ and $2$.
+
+\section{What a last three would imply}
+Call an index $i\ge3$ a seed if no earlier $a_j>1$ divides $a_i$. It is a
+seed exactly when $a_{i+1}=3$. Suppose there are finitely many threes and
+let $q$ be the least common multiple of the seed values. Index~$3$ is a
+seed, so $q\ge2$. For any $i\ge3$, the least $j\ge3$ with $j\le i$ and
+$a_j\mid a_i$ is a seed: an earlier divisor of $a_j$ would divide $a_i$.
+Thus $a_i$ shares a divisor greater than one with $q$, and
+\begin{equation}\label{eq:avoid}
+ a_i\not\equiv1\pmod q\qquad(i\ge3).
+\end{equation}
+
+Fix $N\ge1$ and $t<N$. For $v\ge2$, list the indices $i\le t$ with
+$a_i\mid v$ in increasing order. If $a_i=v$, its rank in this list is
+$D_i(v)=a_{i+1}$; by \eqref{eq:avoid} that rank is not $1$ modulo $q$.
+Every block of consecutive ranks occupied by $v$ therefore has length at
+most $q-1$. If the list is nonempty its first entry has value $1$, a proper
+divisor. The number of blocks is at most the number of proper-divisor
+entries. Counting both types of entries yields
+\begin{equation}\label{eq:rank}
+ D_t(v)\le q\sum_{d\mid v,\ d<v} c_t(d).
+\end{equation}
+The empty list also satisfies this inequality.
+
+\section{Weights from prime words}
+Let $b(v)$ be the number of words of primes with product $v$, and let
+$\Omega(v)$ be their common length. The integer $1$ has the empty word.
+Klazar and Luca \cite[Section~1]{klazar-luca} allow arbitrary factors greater
+than one. Lebowitz-Lockard \cite[Section~8]{lebowitz-lockard} bounds the
+small moments of the prime-only count $b(v)$.
+Set $W_B(v)=B^{\Omega(v)}b(v)$ for positive integers $B$. Cutting a prime word at
+position $j$ gives, with $k=\Omega(v)$,
+\[
+ \sum_{\substack{d\mid v\\\Omega(d)=j}} b(d)b(v/d)=b(v)
+ \qquad(0\le j\le k).
+\]
+Since $b(v/d)\ge1$, taking $A=q+1$ and summing over $j<k$ gives
+\[
+ q\sum_{d\mid v,\ d<v}W_A(d)
+ \le q b(v)\sum_{j=0}^{k-1}A^j
+ = b(v)(A^k-1)\le W_A(v).
+\]
+As $D_t(1)\le2$, induction on $v$ in \eqref{eq:rank}, using
+$c_t(d)\le D_t(d)$, gives $D_t(v)\le2W_A(v)$ for all $v\ge1$ and $t<N$.
+For any $d\ge2$, each occurrence $a_i=d$ with $i<N$ has $i\ge3$ and
+predecessor $v=a_{i-1}\le M_N$ satisfying $d=D_{i-1}(v)\le2W_A(v)$.
+These predecessor values are distinct by the injectivity of consecutive
+pairs. Consequently,
+\begin{equation}\label{eq:two-bounds}
+ c_{N-1}(d)\le2W_A(d),\qquad
+ c_{N-1}(d)\le\#\{v:1\le v\le M_N,\ 2W_A(v)\ge d\}.
+\end{equation}
+
+\begin{lemma}\label{lem:moment}
+For each positive integer $A$ there is $r>1$ such that $W_{2A}(v)\le v^r$ for all
+$v\ge1$. For $s=1/(2r)$ and every $\sigma>1$ there is a finite
+$H_\sigma$ such that
+\[
+ \sum_{v\in F}\frac{W_A(v)^s}{v^\sigma}\le H_\sigma
+\]
+for every finite set $F$ of positive integers.
+\end{lemma}
+
+For sufficiently small $s>0$, the moment conclusion also follows from
+Lebowitz-Lockard's estimate $\sum_{v\le X}b(v)^{2s}=X^{1+o(1)}$
+by partial summation and Cauchy--Schwarz. The other series in that
+inequality, $\sum_{v\ge1}A^{2s\Omega(v)}v^{-\sigma}$, converges by the
+Euler product when $A^{2s}<2$ and $\sigma>1$.
+
+\begin{proof}
+Separating the first prime of a word gives
+\begin{equation}\label{eq:first}
+ W_B(v)=B\sum_{\substack{p\mid v\\p\ \mathrm{prime}}} W_B(v/p)
+ \qquad(v>1).
+\end{equation}
+Choose $r>2$ so that $2A\sum_p p^{-r}\le1$; such a choice exists since
+$\sum_{p}p^{-r}\le2^{2-r}\sum_{j\ge2}j^{-2}$. Induction in
+\eqref{eq:first} gives $W_{2A}(v)\le v^r$, including $v=1$.
+
+Fix $\sigma>1$. Choose a finite set $S$ of primes with
+$2A\sum_{p\notin S}p^{-\sigma}\le1/2$. Call an integer rough if all
+its prime factors lie outside $S$, and smooth if all lie inside $S$;
+$1$ satisfies both conditions. For $X\ge1$, the sum $R_X$ of
+$W_{2A}(n)n^{-\sigma}$ over rough $n\le X$ is at most $1+R_X/2$:
+in \eqref{eq:first}, the contribution for each prime outside $S$ is
+$2A p^{-\sigma}$ times a sum over rough $n/p\le X/p$, which is at most
+$R_X$. So $R_X\le2$.
+
+Every positive $v$ factors uniquely as $m n$ with $m$ smooth and $n$ rough.
+If $k=\Omega(m)$ and $\ell=\Omega(n)$, each word for $v$ is a shuffle
+of a word for $m$ and a word for $n$. Their disjoint prime supports make
+the two subsequences and their positions unique. Thus
+\[
+ W_A(mn)=\binom{k+\ell}{k}W_A(m)W_A(n)
+ \le W_{2A}(m)W_{2A}(n).
+\]
+The bounds $W_{2A}(m)^s\le m^{1/2}$ and $W_{2A}(n)^s\le W_{2A}(n)$
+now bound the moment over $v\le X$ by
+\[
+ \left(\sum_{\substack{m\le X\\m\ \mathrm{smooth}}}
+          m^{-(\sigma-1/2)}\right) R_X
+ \le 2\prod_{p\in S}\bigl(1-p^{-(\sigma-1/2)}\bigr)^{-1}.
+\]
+The last bound follows by summing geometric series at the finitely many
+primes in $S$. Taking $X$ at least the largest element of a nonempty $F$
+proves the assertion; an empty $F$ needs no bound beyond positivity.
+\end{proof}
+
+\section{A contradiction at the prefix maximum}
+Fix $q$ from \eqref{eq:avoid}, hence $A$, $r$ and $s$ from
+Lemma~\ref{lem:moment}, and take $\delta=s^2/2$ and $\sigma=1+\delta$.
+For the predecessor set in \eqref{eq:two-bounds}, each term of the
+moment sum is at least $(d/2)^s M_N^{-\sigma}$. Thus
+\[
+ c_{N-1}(d)d^s\le 2^s H_\sigma M_N^\sigma\qquad(d\ge2).
+\]
+If $d\le M_N^s$, the first bound in \eqref{eq:two-bounds} gives
+$c_{N-1}(d)\le2d^r\le2M_N^{1/2}$. If $d>M_N^s$, the moment bound gives
+$c_{N-1}(d)\le2^sH_\sigma M_N^{1+\delta-s^2}=2^sH_\sigma M_N^{1-\delta}$.
+There are at most two ones, so for a constant $C$ independent of $N,d$,
+\begin{equation}\label{eq:uniform}
+ c_{N-1}(d)\le C M_N^{1-\delta}\qquad(d\ge1).
+\end{equation}
+
+For every $\varepsilon>0$, the divisor count satisfies
+$\tau(v)\le K_\varepsilon v^\varepsilon$. Indeed, in the prime power
+$p^j$ the contribution to $\tau$ is $j+1$, which is at most
+$2^j\le p^{\varepsilon j}$ if $p^\varepsilon\ge2$. For each of the
+finitely many remaining primes, $\sup_{j\ge0}(j+1)p^{-\varepsilon j}$
+is finite; multiply these constants. Now take $N\ge2$ with $M_N>1$ and
+choose an index $i\le N$ with $a_i=M_N$. Then $i\ge2$ and
+$v=a_{i-1}\le M_N$, so \eqref{eq:recurrence} and \eqref{eq:uniform} give
+\[
+ M_N=D_{i-1}(v)\le C M_N^{1-\delta}\tau(v)
+ \le C K_{\delta/2} M_N^{1-\delta/2}.
+\]
+This bounds $M_N$ uniformly, contrary to $N-1\le M_N^2$.
+Hence $3$ occurs infinitely often, completing the proof of
+Theorem~\ref{thm:main}.
+
+\section{Other positive starts}
+\begin{theorem}\label{thm:seed}
+Let $L\ge1$ and prescribe any positive integers $a_1,\ldots,a_L$.
+Use \eqref{eq:recurrence} for $n\ge L$. The total number $r$ of ones is
+finite and positive. The least value occurring infinitely often is $r+1$.
+After a finite initial segment, the successors of successive occurrences
+of $r+1$ are consecutive integers. In particular, every sufficiently large positive
+integer occurs.
+\end{theorem}
+\begin{proof}
+Once at least two ones have appeared, both are counted by every subsequent
+update, so no further ones can appear. Thus $r$ is finite. Consecutive pairs
+with first index at least $L$ are distinct by the strict increase of
+$D_i(v)$ at repeated values. Hence $N-L\le M_N^2$ for $N\ge L$.
+
+For $i\ge L$ with $a_i>1$, call $i$ a seed if no earlier nonunit term divides
+$a_i$. Suppose there are only finitely many seeds. Each term $v>1$ has a
+nonunit divisor equal to a term in the initial list or to the value at a
+seed: take the first index with a nonunit term dividing $v$. Some term
+is greater than one by unboundedness. The least common multiple $q$ of
+the nonunit initial terms and the seed values is therefore at least $2$,
+and every term greater than one avoids $1$ modulo $q$.
+
+For $v>1$, order the contributors to $D_t(v)$ as before. An entry equal to
+$v$ whose rank is congruent to $1$ modulo $q$ must be at rank $1$ or have
+index $i<L$. At any other such rank the successor $D_i(v)$ would be a term
+greater than one. Delete these at most $L$ exceptional entries, keeping the
+original rank numbers. If $P=\sum_{d\mid v,\,d<v}c_t(d)$, the remaining
+equal-$v$ entries occupy at most $P+L+1$ blocks of consecutive ranks of
+length at most $q-1$. Adding back the deleted and proper-divisor entries
+gives $D_t(v)\le q(P+L+1)$.
+
+Take $A=2q+1$ and $C\ge\max\{r,2q(L+1)\}$. The prime-word cutting
+identity gives $q\sum_{d\mid v,\,d<v}W_A(d)\le W_A(v)/2$.
+Inducting on $v$ gives $D_t(v)\le C W_A(v)$. For $v=1$ we have
+$D_t(1)\le r$. For $v>1$ use $c_t(d)\le D_t(d)$ and
+$q(L+1)\le C W_A(v)/2$.
+
+For $d>1$ we have $c_{N-1}(d)\le CW_A(d)$. Aside from at most $L$
+initial occurrences of $d$, the predecessor of each occurrence is a
+distinct $v\le M_N$ with $CW_A(v)\ge d$. Lemma~\ref{lem:moment}
+gives $c_{N-1}(d)\le L+C^s H_\sigma M_N^\sigma/d^s$. With
+$s=1/(2r')$ for the exponent $r'$ of that lemma and
+$\sigma=1+s^2/2$, splitting at $d=M_N^s$ gives
+$c_{N-1}(d)\le C' M_N^{1-s^2/2}$ uniformly in $d$, including $d=1$.
+For large $N$, an index attaining $M_N$ lies after the prescribed list.
+Applying the recurrence there and the divisor bound with exponent $s^2/4$
+gives $M_N\le C'K_{s^2/4} M_N^{1-s^2/4}$, contradicting unboundedness.
+
+Thus infinitely many indices are seeds. Once the number of ones stabilizes,
+each seed has successor $r+1$. If $r=0$, those successors would be ones,
+so $r\ge1$. All sufficiently late updates count the $r$ ones and the current
+nonunit term, so every smaller value occurs only finitely often. After the
+last occurrence of a proper divisor of $r+1$, the count of such divisors is
+constant. Each occurrence of $r+1$ then adds one to the count of $r+1$,
+so its successive successors are consecutive integers.
+\end{proof}
+
+The restriction to sufficiently large integers is necessary. For the
+initial list $(1,1,1)$ every update is at least $3$, so $2$ is absent.
+
+\begin{corollary}\label{cor:single}
+If $a_1=u$ for any positive integer $u$ and \eqref{eq:recurrence} holds
+for every $n\ge1$, then every positive integer occurs.
+\end{corollary}
+\begin{proof}
+If $u=1$ the first three terms are $1,1,2$. If $u>1$ the first four
+terms are $u,1,1,2$. Either way there are exactly two ones. By
+Theorem~\ref{thm:seed}, $3$ occurs infinitely often. Each occurrence of
+$3$ after the two ones is followed by its rank among the threes plus two.
+The only possible earlier occurrence is $a_1=3$, in which case $3$ is
+already present. This supplies every value from $3$ onward.
+\end{proof}
+
+\newpage
+\section{The source questions and proof coverage}
+\begin{corollary}\label{cor:alternatives}
+For the start $a_1=1$, the following four conditions of Sommacal
+\cite[Alternative formulation]{sommacal} hold and are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item[(a)] Every positive integer occurs.
+\item[(b)] The value $3$ occurs infinitely often.
+\item[(c)] Infinitely many distinct primes occur.
+\item[(d)] Some value occurs infinitely often.
+\end{enumerate}
+Moreover, infinitely many terms have no earlier proper divisor greater than one.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} gives (b), and the prime-successor formula gives
+(b)$\Rightarrow$(a). Clearly (a)$\Rightarrow$(c). The first occurrence
+of each prime is a seed, hence is followed by $3$. This proves
+(c)$\Rightarrow$(b) and supplies the claimed terms without earlier
+proper divisors greater than one. Taking $3$ in (b) gives (d).
+Conversely, assume (d) and take the least value occurring infinitely
+often. Each of its proper divisors occurs only finitely often. Once their
+counts stabilize, successive occurrences of this value have successors
+increasing by exactly one. Thus every sufficiently large integer occurs,
+giving (c).
+\end{proof}
+
+For Della Corte's Question~2, counting distinct pairs gives
+$M_N\ge\sqrt{N-1}$, in line with Bogdanov's observation in the comments
+\cite{della}. The precise growth rate remains open here. For Question~3,
+$1$ and $2$ have density zero by their exact multiplicities. The asymptotic
+frequencies of the other values remain undetermined.
+
+The contiguous-sum rule in OEIS A359034 \cite{tolunsky} shares the first
+twelve terms with A124056. At the twelfth term, $6$, its qualifying
+intervals are $[2,4]$, $[4,5]$ and $[12,12]$, of total length $6$.
+The divisibility rule instead counts seven entries dividing $6$. The
+two recurrences therefore diverge at index $13$.
+
+\begin{corollary}\label{cor:zero}
+For $b_1=0$ and $b_{n+1}=\#\{i:1\le i<n,\ b_i\mid b_n\}$,
+use the conventions that all integers divide $0$ and $0$ divides no
+positive integer. Then $b_{n+4}=a_n$ for $n\ge5$. In particular every
+positive integer occurs in the zero-start sequence as well.
+\end{corollary}
+\begin{proof}
+The first nine terms of $b$ are $0,0,1,0,3,1,1,2,3$, with $b_9=a_5=3$.
+The positive entries of $b_1,\ldots,b_8$ have the same multiset as
+$a_1,\ldots,a_4$, with one extra $1$. If $b_{j+4}=a_j$ for $5\le j\le n$,
+the zeros do not divide $b_{n+4}=a_n>0$, and the extra $1$ supplies the one
+contribution made by $a_n$ itself in \eqref{eq:recurrence}. The remaining
+counts agree, giving $b_{n+5}=a_{n+1}$. The positive values in
+$a_1,\ldots,a_4$ already occur among $b_1,\ldots,b_8$.
+\end{proof}
+
+\paragraph{Lean statements.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean}{recurrence module},
+\path{source_specification} identifies the one-based initialized rule in
+\eqref{eq:recurrence}, and \path{full_positive_occurrence} proves that every
+$k>0$ equals \texttt{sourceTerm n} at some $n>0$. The infinitely-many-threes
+conclusion follows there from \path{missing_residue_of_finite_three},
+\path{uniform_count_bound_of_avoidance} and
+\path{no_uniform_sublinear_count_bound}. The
+\href{https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Factorization/PrimeWordWeight.lean}{prime-word module}
+gives \path{prime_word_polynomial_bound} and \path{prime_word_finite_moment},
+which together yield Lemma~\ref{lem:moment}. The exact shuffle count, the
+arbitrary-start theorem, and the corollaries are given by written arguments.
+The accompanying checker compares the first $10{,}000$ terms with the OEIS
+table, tests the zero-start shift through $n=1{,}000$, and compares two
+implementations through index $200$ for $155$ positive initial lists.
+
+\begin{thebibliography}{9}
+\bibitem{quet} Leroy Quet, \emph{A124056}, The On-Line Encyclopedia of
+Integer Sequences, 2006, revision 24 (12 August 2025), definition and offset.
+\url{https://oeis.org/A124056}.
+\bibitem{della} Alessandro Della Corte, \emph{Factor-counting sequence},
+MathOverflow, question 376929, 20 November 2020, revision 7.
+\url{https://mathoverflow.net/questions/376929}.
+\bibitem{sommacal} Matteo Sommacal, \emph{Does every positive integer occur in
+OEIS A124056, where each term counts the earlier terms dividing its
+predecessor?}, MathOverflow, question 515669, 2 October 2026, revision 1.
+\url{https://mathoverflow.net/questions/515669}.
+\bibitem{tolunsky} Neal Gersh Tolunsky, \emph{A359034}, The On-Line
+Encyclopedia of Integer Sequences, 12 December 2022, definition and
+cross-reference to A124056. \url{https://oeis.org/A359034}.
+\bibitem{klazar-luca} Martin Klazar and Florian Luca,
+\emph{On the maximal order of numbers in the ``factorisatio numerorum'' problem},
+Journal of Number Theory 124 (2007), no.~2, 470--490.
+\href{https://doi.org/10.1016/j.jnt.2006.10.003}{doi:10.1016/j.jnt.2006.10.003};
+\href{https://arxiv.org/abs/math/0505352v2}{arXiv:math/0505352v2}.
+\bibitem{lebowitz-lockard} Noah Lebowitz-Lockard,
+\emph{The distribution of numbers with many ordered factorizations},
+Journal de Th\'eorie des Nombres de Bordeaux 33 (2021), 583--606.
+\href{https://doi.org/10.5802/jtnb.1170}{doi:10.5802/jtnb.1170}.
+\bibitem{jsn} \texttt{jacksundaynature}, \emph{The factor-counting sequence},
+Open Math Agents, 4 December 2026.
+Pinned Lean file \href{https://github.com/lefttosolve2/open-math-agents/blob/c139527cc068a350b416653a41f5e51314d7b19d/proofs/mo-376929.lean\#L3542}{\texttt{OMA.solution}}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

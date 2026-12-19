@@ -1,0 +1,15 @@
+{
+  "id": "oeis-a124056-positive-integer-occurrence",
+  "revision": 3,
+  "problem_ids": ["oeis-a124056-positive-integer-occurrence"],
+  "topic": "Occurrence and arbitrary positive starts in Quet's divisibility-count sequence",
+  "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We answer Della Corte's Question 1 (MathOverflow 376929, revision 7) and Sommacal's main question (MathOverflow 515669, revision 1) affirmatively for positive integers. Finitely many threes would force residue avoidance and sublinear multiplicities, so every positive integer occurs in Quet's divisibility-count sequence (OEIS A124056). For any nonempty finite list of positive initial terms, the recurrence contains every sufficiently large integer. Every positive integer occurs when the initial list consists of one positive integer. We also prove the exact shift for Sommacal's zero-start variant.",
+  "summary": "The Lean declaration full_positive_occurrence proves that every positive integer occurs for the sequence initialized by 1 in source_specification. The arbitrary-start theorem, single-start corollary, and zero-start shift are given by written proofs.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+}

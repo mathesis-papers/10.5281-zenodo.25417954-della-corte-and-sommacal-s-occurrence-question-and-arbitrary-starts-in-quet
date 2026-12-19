@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:oeis-a124056-positive-integer-occurrence:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "2d36357927d1d19934b649ad58ed6e28bddf58e2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+      },
+      "lineage": "collected:oeis-a124056-positive-integer-occurrence:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a124056-positive-integer-occurrence",
+      "scope": "in_scope",
+      "statement": "Let $a_1=1$ and, for $n\\ge1$, let\n\\begin{equation}\n a_{n+1}=\\#\\{i:1\\le i\\le n,\\ a_i\\mid a_n\\}.\n\\end{equation}\nThen every positive integer occurs at a positive index. In fact, $3$\noccurs infinitely often.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a124056-positive-integer-occurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:oeis-a124056-positive-integer-occurrence:3:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "2d36357927d1d19934b649ad58ed6e28bddf58e2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+      },
+      "lineage": "collected:oeis-a124056-positive-integer-occurrence:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a124056-positive-integer-occurrence",
+      "scope": "in_scope",
+      "statement": "For each positive integer $A$ there is $r>1$ such that $W_{2A}(v)\\le v^r$ for all\n$v\\ge1$. For $s=1/(2r)$ and every $\\sigma>1$ there is a finite\n$H_\\sigma$ such that\n\\[\n \\sum_{v\\in F}\\frac{W_A(v)^s}{v^\\sigma}\\le H_\\sigma\n\\]\nfor every finite set $F$ of positive integers.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a124056-positive-integer-occurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:oeis-a124056-positive-integer-occurrence:3:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "2d36357927d1d19934b649ad58ed6e28bddf58e2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+      },
+      "lineage": "collected:oeis-a124056-positive-integer-occurrence:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a124056-positive-integer-occurrence",
+      "scope": "in_scope",
+      "statement": "Let $L\\ge1$ and prescribe any positive integers $a_1,\\ldots,a_L$.\nUse \\eqref{eq:recurrence} for $n\\ge L$. The total number $r$ of ones is\nfinite and positive. The least value occurring infinitely often is $r+1$.\nAfter a finite initial segment, the successors of successive occurrences\nof $r+1$ are consecutive integers. In particular, every sufficiently large positive\ninteger occurs.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a124056-positive-integer-occurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:oeis-a124056-positive-integer-occurrence:3:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "2d36357927d1d19934b649ad58ed6e28bddf58e2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+      },
+      "lineage": "collected:oeis-a124056-positive-integer-occurrence:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a124056-positive-integer-occurrence",
+      "scope": "in_scope",
+      "statement": "If $a_1=u$ for any positive integer $u$ and \\eqref{eq:recurrence} holds\nfor every $n\\ge1$, then every positive integer occurs.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a124056-positive-integer-occurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:oeis-a124056-positive-integer-occurrence:3:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "2d36357927d1d19934b649ad58ed6e28bddf58e2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+      },
+      "lineage": "collected:oeis-a124056-positive-integer-occurrence:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a124056-positive-integer-occurrence",
+      "scope": "in_scope",
+      "statement": "For the start $a_1=1$, the following four conditions of Sommacal\n\\cite[Alternative formulation]{sommacal} hold and are equivalent.\n\\begin{enumerate}\n\\setlength{\\itemsep}{0pt}\\setlength{\\parskip}{0pt}\n\\item[(a)] Every positive integer occurs.\n\\item[(b)] The value $3$ occurs infinitely often.\n\\item[(c)] Infinitely many distinct primes occur.\n\\item[(d)] Some value occurs infinitely often.\n\\end{enumerate}\nMoreover, infinitely many terms have no earlier proper divisor greater than one.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a124056-positive-integer-occurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:oeis-a124056-positive-integer-occurrence:3:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "2d36357927d1d19934b649ad58ed6e28bddf58e2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/2d36357927d1d19934b649ad58ed6e28bddf58e2/D5/S3/Arith/Recurrence/A124056Occurrence.lean"
+      },
+      "lineage": "collected:oeis-a124056-positive-integer-occurrence:s6",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "oeis-a124056-positive-integer-occurrence",
+      "scope": "in_scope",
+      "statement": "For $b_1=0$ and $b_{n+1}=\\#\\{i:1\\le i<n,\\ b_i\\mid b_n\\}$,\nuse the conventions that all integers divide $0$ and $0$ divides no\npositive integer. Then $b_{n+4}=a_n$ for $n\\ge5$. In particular every\npositive integer occurs in the zero-start sequence as well.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Della Corte and Sommacal's occurrence question and arbitrary starts in Quet's divisibility-count sequence",
+      "toolchain": null,
+      "version": 3,
+      "work": "oeis-a124056-positive-integer-occurrence"
+    }
+  ]
+}
